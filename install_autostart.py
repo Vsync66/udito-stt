@@ -32,7 +32,9 @@ def _venv_python() -> Path:
     env_override = os.environ.get("UDITO_PYTHON")
     candidates = ([Path(env_override)] if env_override else []) + [
         HERE.parent / ".venv" / "Scripts" / "python.exe",   # shipped: udito under a venv-parent
-        HERE / ".venv" / "Scripts" / "python.exe"]          # self-contained venv inside the folder
+        HERE / ".venv" / "Scripts" / "python.exe",          # self-contained venv inside the folder
+        Path(sys.executable)]   # the interpreter that brought us here (venv-aware:
+                                # running the install from the npu_lab venv picks it)
     for c in candidates:
         if c.exists():
             return c
@@ -74,8 +76,9 @@ def install() -> None:
         print(f"[autostart] INSTALL FAILED: {e}", file=sys.stderr)
         sys.exit(1)
     print(f"[autostart] installed: '{TASK_NAME}' in HKCU Run, daemon starts at every logon (this user).")
-    print("[autostart] first boot after install pays the compile once (~70-225s); "
-          "after that, no session ever pays it again.")
+    print("[autostart] first boot after install pays nothing if the compile "
+          "cache is warm (the blob loads in seconds); a driver update "
+          "recompiles once, then re-caches.")
     _status()
 
 

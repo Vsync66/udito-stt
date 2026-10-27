@@ -34,3 +34,24 @@ state what the code does; this file records why it became that.
   the live log for people who want to see the daemon work.
 - 2026-10-10: Silence returns without emotion. A zero-energy take skips the
   emotion head too: the tag would be a model artifact, not a reading.
+- 2026-10-27: Autostart glue repaired and installed on the production
+  machine. The seeded `start_daemon.bat`/`run_daemon_silent.vbs` still
+  pointed at the retired experimental path (`C:/npu_lab/whisper_stt`) —
+  the installer's launcher-regeneration now rewrites both at install
+  time, so seeding drift cannot survive an install again. Found while
+  flipping the machine's logon daemon: `udito_daemon` (HKCU Run) was
+  installed, `whisper_stt_daemon` removed.
+- 2026-10-27: `_venv_python` gained the interpreter-that-brought-us-here
+  as a final candidate: an operator running the install inside their
+  venv (e.g. the npu_lab venv) gets the right daemon python instead of
+  a bare-system python that cannot import openvino. Fail-visible
+  warning kept as the last resort.
+- 2026-10-27: `pause_ms` calibration measured on the engineered-gap
+  test take (11.12s): 600ms produced 5 ellipses, 900ms produced 4,
+  1200ms produced 2 (only the genuinely long engineered silences kept
+  their mark). Production machine runs 1200; the shipped example keeps
+  600 until the owner calls the product's ear. One line to tune.
+- 2026-10-27: OPEN FINDING — the engineered-gap clip transcribed with
+  its final sentence duplicated on both calibration runs (600 and
+  1200). Could be the test take itself; needs a real-voice note to
+  confirm before touching the chunker.
