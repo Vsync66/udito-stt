@@ -39,6 +39,9 @@ device: "auto"
 # product; the ONNX export converts to IR on first use). Weights do not ship
 # in the repo: 'python main.py models' downloads them.
 emotion_model: "emotion_onnx"
+# NOTE: folder name says "onnx" (history) but the runtime is OpenVINO IR
+# (emotion.xml, compiled through OpenVINO on first use). Name is a live
+# pointer, not a claim about the stack.
 # Daemon-governed emotion: config says on, every take gets the tag.
 # A request carrying an explicit emotion: true/false still overrides.
 emotion_enabled: true
