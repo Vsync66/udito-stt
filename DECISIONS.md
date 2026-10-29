@@ -54,4 +54,12 @@ state what the code does; this file records why it became that.
 - 2026-10-27: OPEN FINDING — the engineered-gap clip transcribed with
   its final sentence duplicated on both calibration runs (600 and
   1200). Could be the test take itself; needs a real-voice note to
-  confirm before touching the chunker.
+  confirm before touching the chunker.- 2026-10-28: Emotion is now config-governed. Previously the emotion head
+  ran only when a REQUEST asked for it (`emotion` field) — the desktop
+  composer path never did, so config `emotion_in_text: true` existed while
+  no take ever got tagged (found by Vihaan's own dictated take arriving
+  tag-less). New key `emotion_enabled: true` (both configs): an absent
+  request field follows config; an explicit request true/false still
+  overrides. Loading stays lazy (first use), silence still returns without
+  emotion. Ruling by Vihaan: "if it's ON in the config, it should always
+  be on for whatever uses udito."

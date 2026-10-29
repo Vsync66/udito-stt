@@ -583,7 +583,15 @@ def serve(port: int = None) -> None:
                         # the transcript itself, not a side field. Skipped on
                         # silence (the head would just read an artifact off
                         # zeros, and the empty transcript stays clean).
-                        if resp.get("ok") and bool(req.get("emotion", False)) \
+                        # 2026-10-28: emotion is CONFIG-governed, not per-request
+                        # opt-in — an explicit request field (true/false)
+                        # overrides; an absent field follows config
+                        # `emotion_enabled` (default on). Callers may not
+                        # silently un-decorate the daemon the config built.
+                        emo_sel = req.get("emotion")  # None = not specified
+                        if emo_sel is None:
+                            emo_sel = str(req_cfg.get("emotion_enabled", "true")).strip().lower() != "false"
+                        if resp.get("ok") and bool(emo_sel) \
                                 and resp.get("speech_detected") is not False:
                             t1 = time.perf_counter()
                             emo = classify_emotion(path2, cfg=req_cfg,

@@ -39,6 +39,9 @@ device: "auto"
 # product; the ONNX export converts to IR on first use). Weights do not ship
 # in the repo: 'python main.py models' downloads them.
 emotion_model: "emotion_onnx"
+# Daemon-governed emotion: config says on, every take gets the tag.
+# A request carrying an explicit emotion: true/false still overrides.
+emotion_enabled: true
 # Input prep normalizes to zero-mean/unit-variance (wav2vec2's training
 # convention) unconditionally. Verified on a real voice; part of correctness.
 # Tag the transcript text itself: "... [calm 0.84]"
