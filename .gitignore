@@ -33,3 +33,6 @@ blob_cache/
 
 # internal design history (DECISIONS.md is the shipped version)
 archive/
+
+# test debris (niocfg_path_test.txt — fixture, kept local, Vee 12-20 pre-publish)
+niocfg_path_test.txt
