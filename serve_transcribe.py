@@ -50,7 +50,7 @@ def get_emotion_session(cfg=None):
     key = model_sel
     if not hasattr(get_emotion_session, "_sess") or getattr(get_emotion_session, "_key", None) != key:
         import openvino as ov
-        mdir = Path("models") / model_sel
+        mdir = HERE / "models" / model_sel
         ir = mdir / "ov" / "emotion.xml"
         if not ir.exists():
             # one-time conversion: ONNX export -> OpenVINO IR (writes ov/)
@@ -450,9 +450,9 @@ def _validate_boot_config(cfg: dict, resolved_device: str = None) -> None:
     # ONNX export on first use.
     em = (cfg.get("emotion_model") or "").strip()
     if em:
-        em_dir = Path("models") / em
+        em_dir = HERE / "models" / em
         if not em_dir.is_dir():
-            avail = [p.name for p in Path("models").iterdir() if p.is_dir()] if Path("models").is_dir() else []
+            avail = [p.name for p in (HERE / "models").iterdir() if p.is_dir()] if (HERE / "models").is_dir() else []
             fail(f"emotion_model '{em}' not found under models/. Available: {avail}. "
                  "(Or pass an HF repo id for an ONNX-exported wav2vec2-class model.)")
         if not (em_dir / "config.json").exists():
