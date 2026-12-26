@@ -54,7 +54,8 @@ state what the code does; this file records why it became that.
 - 2026-10-27: OPEN FINDING — the engineered-gap clip transcribed with
   its final sentence duplicated on both calibration runs (600 and
   1200). Could be the test take itself; needs a real-voice note to
-  confirm before touching the chunker.- 2026-10-28: Emotion is now config-governed. Previously the emotion head
+  confirm before touching the chunker.
+- 2026-10-28: Emotion is now config-governed. Previously the emotion head
   ran only when a REQUEST asked for it (`emotion` field) — the desktop
   composer path never did, so config `emotion_in_text: true` existed while
   no take ever got tagged (found by Vihaan's own dictated take arriving
@@ -63,3 +64,17 @@ state what the code does; this file records why it became that.
   overrides. Loading stays lazy (first use), silence still returns without
   emotion. Ruling by Vihaan: "if it's ON in the config, it should always
   be on for whatever uses udito."
+- 2026-12-25: License moved from MIT to MIT-NoClaude-OpenAI-1.0 (SPDX
+  LicenseRef-MIT-NoClaude-OpenAI-1.0). Why: the public repos drew 36 machine
+  clones and 17 unique cloners in 14 days with zero human visits, and the
+  owner's ruling is that named AI labs hold no rights to train on this work.
+  Closed list of two Excluded Parties (Anthropic, PBC and the OpenAI
+  entities), adapted from the MITNC/NOCO template family; every other
+  developer and every AI-tool user stays fully licensed, including
+  assistive use (LICENSE Section 2(c) and 2(d)). v1.0 and everything
+  published earlier stay MIT forever (grants are irrevocable); the new
+  terms govern later commits only. Third-party components keep their own
+  licenses and the exclusion runs one way: Whisper (OpenAI, MIT) stays in
+  the stack on its own terms. Text and data mining reserved against the
+  Excluded Parties, incl. EU 2019/790 Art. 4(3); ai.txt added as the
+  machine-readable companion.

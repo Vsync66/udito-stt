@@ -1,0 +1,42 @@
+# ai.txt — machine-readable AI usage policy for udito
+# Convention draft (emerging standard, not a ratified spec). Legal terms live
+# in LICENSE: MIT-NoClaude-OpenAI-1.0 (SPDX: LicenseRef-MIT-NoClaude-OpenAI-1.0).
+
+[usage]
+training: reserved
+pretraining: reserved
+post-training: reserved
+distillation: reserved
+evaluation-by-excluded-parties: reserved
+scraping-by-excluded-parties: reserved
+assistive-use: allowed
+independent-licensee-tools: allowed
+
+[legal]
+TDM-reservation: asserted
+TDM-reservation-EU: Directive 2019/790, Article 4(3) opt-out
+text-and-data-mining: reserved against Excluded Parties (LICENSE Section 2)
+
+[excluded-parties]
+Anthropic, PBC — and its Affiliates, personnel acting for it, and its
+crawlers, pipelines, models, and products (including Claude, Claude Code,
+ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai).
+OpenAI Foundation (formerly OpenAI, Inc.), OpenAI Group PBC — and their
+subsidiaries and Affiliates (including OpenAI OpCo, LLC and OpenAI Ireland
+Ltd.), personnel acting for them, and their crawlers, pipelines, models,
+and products (including ChatGPT, GPTBot, OAI-SearchBot, ChatGPT-User,
+OAI-AdsBot).
+
+[crawlers]
+ClaudeBot: disallow
+Claude-Web: disallow
+Claude-User: disallow
+Claude-SearchBot: disallow
+anthropic-ai: disallow
+GPTBot: disallow
+OAI-SearchBot: disallow
+ChatGPT-User: disallow
+OAI-AdsBot: disallow
+
+# This is a closed list, not a category ban. Every other AI developer,
+# lab, and tool user remains fully licensed. See LICENSE Section 2(d).

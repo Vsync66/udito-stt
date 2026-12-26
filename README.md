@@ -232,4 +232,43 @@ holds the wire protocol and the request-time overrides.
 
 ## License
 
-MIT. See LICENSE.
+SPDX: **LicenseRef-MIT-NoClaude-OpenAI-1.0**. Full text in [LICENSE](LICENSE).
+
+**What changed (2026-12-25).** Udito was MIT. From this commit forward it
+ships under MIT-NoClaude-OpenAI-1.0: MIT-style permissions for everyone —
+every developer, lab, and user, including people who build with AI tools —
+except two named Excluded Parties: Anthropic, PBC and the OpenAI family of
+entities (exact legal names in LICENSE Section 2). A closed list, not an
+anti-AI rule: LICENSE Section 2(d) says so in those words.
+
+**What did not change.** Everything published before 2026-12-25, including
+the v1.0 tag and its history, stays MIT forever — those grants are
+irrevocable and this change never touches them. The new terms govern later
+commits only.
+
+### About the Whisper model
+
+Udito transcribes with **Whisper, created by OpenAI and released under the
+MIT license**, downloaded as OpenVINO's int8 IR conversion on first use.
+OpenAI is one of the two Excluded Parties. Both facts are legal at the same
+time, and both are printed here on purpose:
+
+- **OpenAI's MIT grant is irrevocable.** Udito uses Whisper and everyone —
+  including this project — keeps the full MIT rights to it, forever.
+  LICENSE Section 2 does not and cannot relicense OpenAI's work.
+- **The exclusion runs one way.** It governs udito's own code and docs
+  against scraping, training, distillation, and capture by the named
+  entities. Their past gifts to the open world stay exactly where they are.
+
+Third-party components keep their own licenses and notices, listed in
+[CREDITS.md](CREDITS.md): Whisper (OpenAI, MIT), OpenVINO and OpenVINO
+GenAI (Intel, Apache-2.0), the wav2vec2 emotion head (Meta, MIT, community
+ONNX export), the RNNoise reference model (public domain), and ffmpeg
+builds (LGPL/GPL).
+
+Text and data mining is expressly reserved against the Excluded Parties,
+including the Article 4(3) opt-out under EU Directive 2019/790;
+[ai.txt](ai.txt) carries the machine-readable version. GitHub shows this
+license as "Other": it is source-available, not OSI open source. US
+enforceability of AI-training exclusions is untested in court; the EU
+opt-out is the tested path. This section is a summary — LICENSE is the law.
